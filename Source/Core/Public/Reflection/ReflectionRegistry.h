@@ -5,6 +5,8 @@
 #include <functional>
 #include <unordered_map>
 #include <any>
+#include <type_traits>
+#include <utility>
 
 namespace Reflection {
 
@@ -25,8 +27,18 @@ namespace Reflection {
         std::string Metadata;
         
         // Type-erased invoker
-        std::function<std::any(void* instance, const std::vector<std::any>& args)> Invoke;
-    };
+    // Helper for Void Return
+    template<typename F, typename... A>
+    std::any InvokeHelper(std::true_type, F&& f, A&&... args) {
+        std::invoke(std::forward<F>(f), std::forward<A>(args)...);
+        return std::any{};
+    }
+
+    // Helper for Non-Void Return
+    template<typename F, typename... A>
+    std::any InvokeHelper(std::false_type, F&& f, A&&... args) {
+        return std::any(std::invoke(std::forward<F>(f), std::forward<A>(args)...));
+    }
 
     class Class {
     public:
@@ -78,12 +90,7 @@ namespace Reflection {
                  if (args.size() != sizeof...(Args)) return {};
                  
                  return [=]<size_t... Is>(std::index_sequence<Is...>) {
-                     if constexpr (std::is_void_v<ReturnType>) {
-                         Ptr(std::any_cast<Args>(args[Is])...);
-                         return std::any{};
-                     } else {
-                         return std::any(Ptr(std::any_cast<Args>(args[Is])...));
-                     }
+                     return InvokeHelper(std::is_void<ReturnType>{}, Ptr, std::any_cast<Args>(args[Is])...);
                  }(std::make_index_sequence<sizeof...(Args)>{});
              };
              
@@ -104,12 +111,7 @@ namespace Reflection {
                  if (args.size() != sizeof...(Args)) return {};
 
                  return [=]<size_t... Is>(std::index_sequence<Is...>) {
-                     if constexpr (std::is_void_v<ReturnType>) {
-                         (((ClassType*)instance)->*Ptr)(std::any_cast<Args>(args[Is])...);
-                         return std::any{};
-                     } else {
-                         return std::any((((ClassType*)instance)->*Ptr)(std::any_cast<Args>(args[Is])...));
-                     }
+                     return InvokeHelper(std::is_void<ReturnType>{}, Ptr, (ClassType*)instance, std::any_cast<Args>(args[Is])...);
                  }(std::make_index_sequence<sizeof...(Args)>{});
              };
 

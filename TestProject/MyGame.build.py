@@ -4,7 +4,7 @@ class MyGame(ModuleRules):
     def __init__(self, target):
         super().__init__(target)
         self.type = ModuleType.Executable
-        self.public_dependencies = ["Core", "Application"] # Hypothetical deps
+        self.public_dependencies = ["Core"]
         
 class MyGameTarget(TargetRules):
     def __init__(self):
