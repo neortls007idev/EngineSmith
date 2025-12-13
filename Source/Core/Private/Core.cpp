@@ -2,5 +2,5 @@
 #include <iostream>
 
 void Core::Log(const char* msg) {
-    std::cout << "[Core] " << msg << std::endl;
+    std::cout << "[Core::Log] " << msg << std::endl;
 }

@@ -73,7 +73,7 @@ class CppParser:
         # In a real scenario, we'd pass include paths and definitions here.
         # We need to compile the file to parse it correctly. 
         # In a real scenario, we'd pass include paths and definitions here.
-        args = ['-x', 'c++', '-std=c++20']
+        args = ['-x', 'c++', '-std=c++20', '-D__ES_PARSER__']
         if include_paths:
             for i in include_paths:
                 args.append(f'-I{i}')

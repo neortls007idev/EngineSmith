@@ -50,4 +50,14 @@ class CppGenerator:
             lines.append("}")
             lines.append("")
             
+            # Static registration
+            lines.append(f"struct AutoRegister_{class_name} {{")
+            lines.append(f"    AutoRegister_{class_name}() {{")
+            lines.append(f"        {func_name}();")
+            lines.append("    }")
+            lines.append(f"}};")
+            lines.append(f"static AutoRegister_{class_name} s_AutoRegister_{class_name};")
+            lines.append("")
+            lines.append("")
+            
         return "\n".join(lines)

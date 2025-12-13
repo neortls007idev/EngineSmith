@@ -19,6 +19,7 @@ def main():
     parser.add_argument("command", choices=["parse", "generate"], help="Command to execute")
     parser.add_argument("--file", help="File to parse")
     parser.add_argument("--module", help="Module to process")
+    parser.add_argument("-I", "--include", action="append", default=[], help="Include paths")
     
     args = parser.parse_args()
     
@@ -32,7 +33,7 @@ def main():
             # We will implement this class next
             from SmithHeaderTool.Parser import CppParser
             parser_obj = CppParser()
-            data = parser_obj.parse_file(args.file)
+            data = parser_obj.parse_file(args.file, include_paths=args.include)
             print("Parse Result:", data)
         except Exception as e:
             print(f"Error parsing: {e}")
@@ -49,8 +50,7 @@ def main():
             
             # Parse
             parser_obj = CppParser()
-            # TODO: Add include support to sht.py args
-            data = parser_obj.parse_file(args.file)
+            data = parser_obj.parse_file(args.file, include_paths=args.include)
             
             if "error" in data:
                 print(f"Error parsing: {data['error']}")
