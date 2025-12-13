@@ -3,6 +3,8 @@ name: GenerateDocumentation
 on:
   release:
     types: [published]
+  push:
+    branches: [ "dev" ]
 
 jobs:
   doxygen:

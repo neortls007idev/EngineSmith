@@ -1,10 +1,6 @@
 #pragma once
 
-// Mocking macros for parser testing since we don't have a specific header for them yet
-#define ES_CLASS(...)
-#define ES_PROPERTY(...)
-#define UObject class
-
+#include "ReflectionMacros.h"
 #include <string>
 
 ES_CLASS()
