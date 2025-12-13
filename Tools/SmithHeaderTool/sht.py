@@ -38,7 +38,37 @@ def main():
             print(f"Error parsing: {e}")
 
     elif args.command == "generate":
-        print("Generate command not implemented yet.")
+        if not args.file:
+            print("Error: --file is required for generate command")
+            return
+            
+        print(f"I am processing {args.file}...")
+        try:
+            from SmithHeaderTool.Parser import CppParser
+            from SmithHeaderTool.Generator import CppGenerator
+            
+            # Parse
+            parser_obj = CppParser()
+            # TODO: Add include support to sht.py args
+            data = parser_obj.parse_file(args.file)
+            
+            if "error" in data:
+                print(f"Error parsing: {data['error']}")
+                return
+
+            # Generate
+            generator = CppGenerator()
+            code = generator.generate_source(data, args.file)
+            
+            # Output to stdout or file?
+            # For now, let's print or save to side-by-side .gen.cpp
+            out_path = args.file.replace(".h", ".gen.cpp")
+            with open(out_path, 'w') as f:
+                f.write(code)
+            print(f"Generated {out_path}")
+            
+        except Exception as e:
+            print(f"Error generating: {e}")
 
 if __name__ == "__main__":
     main()

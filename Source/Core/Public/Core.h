@@ -6,6 +6,7 @@
 ES_CLASS()
 class Core : public UObject {
 public:
+    ES_FUNCTION(BlueprintCallable)
     static void Log(const char* msg);
     
     ES_PROPERTY(EditAnywhere)

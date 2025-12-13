@@ -11,14 +11,14 @@ except ImportError:
 class CppParser:
     def __init__(self):
         if not 'clang.cindex' in sys.modules:
-            print("Warning: clang.cindex not found. Please install 'libclang' or 'clang' pip package.")
+            print("Warning: clang.cindex not found. Please install 'libclang' or 'clang' pip package.", file=sys.stderr)
             self.has_clang = False
         else:
             self.has_clang = True
             # Optimization: Allow setting libclang path via env var if needed
             # clang.cindex.Config.set_library_path(...)
 
-    def parse_file(self, file_path: str):
+    def parse_file(self, file_path: str, include_paths: list = None):
         if not self.has_clang:
             return {"error": "Clang not installed"}
             
@@ -26,6 +26,7 @@ class CppParser:
         # Dictionary mapping LineNumber -> MetadataString
         self.class_macros = {} 
         self.prop_macros = {}
+        self.func_macros = {}
         
         try:
             with open(file_path, 'r') as f:
@@ -35,6 +36,7 @@ class CppParser:
             # We catch the line number where it ends, usually class is on next line or same line
             class_regex = re.compile(r'ES_CLASS\s*\((.*?)\)')
             prop_regex = re.compile(r'ES_PROPERTY\s*\((.*?)\)')
+            func_regex = re.compile(r'ES_FUNCTION\s*\((.*?)\)')
             
             for i, line in enumerate(content):
                 line_num = i + 1
@@ -51,13 +53,18 @@ class CppParser:
                 match = prop_regex.search(line)
                 if match:
                     self.prop_macros[line_num] = match.group(1)
+
+                # Check Function
+                match = func_regex.search(line)
+                if match:
+                    self.func_macros[line_num] = match.group(1)
                     
         except Exception as e:
-            print(f"Error reading file {file_path}: {e}")
+            print(f"Error reading file {file_path}: {e}", file=sys.stderr)
             return {"error": str(e)}
 
         index = clang.cindex.Index.create()
-        print(f"Clang processing: {file_path}")
+        print(f"Clang processing: {file_path}", file=sys.stderr)
         self.current_file = os.path.abspath(file_path).replace("\\", "/") # Normalize for comparison
         # libclang often uses / on windows or matches however input was given.
         # But node.location.file.name usually returns absolute paths.
@@ -67,8 +74,17 @@ class CppParser:
         # We need to compile the file to parse it correctly. 
         # In a real scenario, we'd pass include paths and definitions here.
         args = ['-x', 'c++', '-std=c++20']
+        if include_paths:
+            for i in include_paths:
+                args.append(f'-I{i}')
         
         tu = index.parse(file_path, args=args)
+        
+        if tu.diagnostics:
+             print("Parser Diagnostics:", file=sys.stderr)
+             for diag in tu.diagnostics:
+                 print(diag, file=sys.stderr)
+
         
         results = {
             "classes": [],
@@ -114,6 +130,7 @@ class CppParser:
                          class_info = {
                              "name": node.spelling,
                              "properties": [],
+                             "functions": [],
                              "metadata": metadata
                          }
                      
@@ -135,6 +152,23 @@ class CppParser:
                                          "metadata": prop_meta
                                      }
                                      class_info["properties"].append(prop_info)
+                            
+                             if child.kind == clang.cindex.CursorKind.CXX_METHOD or child.kind == clang.cindex.CursorKind.FUNCTION_DECL:
+                                 func_meta = None
+                                 for offset in [0, -1, -2]:
+                                     check_line = child.location.line + offset
+                                     if check_line in self.func_macros:
+                                         func_meta = self.func_macros[check_line]
+                                         break
+                                 
+                                 if func_meta is not None:
+                                     func_info = {
+                                         "name": child.spelling,
+                                         "return_type": child.result_type.spelling,
+                                         "is_static": child.is_static_method(),
+                                         "metadata": func_meta
+                                     }
+                                     class_info["functions"].append(func_info)
                      
                          results["classes"].append(class_info)
 
@@ -143,4 +177,4 @@ class CppParser:
                 self._visit_node(child, results)
                 
         except ValueError as e:
-            print(f"Error visiting node: {e}")
+            print(f"Error visiting node: {e}", file=sys.stderr)

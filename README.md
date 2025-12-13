@@ -58,6 +58,7 @@ Modules are defined by `.build.py` files. To create a new module (e.g. `MyGamepl
 
 Detailed architecture documentation can be found in the `Docs/` directory:
 *   [Build System Architecture](Docs/BuildTool_Architecture.md)
+*   [Reflection System Architecture](Docs/Reflection_Architecture.md)
 
 ## 🤝 Contributing
 

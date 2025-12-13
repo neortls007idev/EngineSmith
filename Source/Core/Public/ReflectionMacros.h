@@ -11,4 +11,4 @@
 #endif
 
 // Base Object
-#define UObject class
+class UObject {};
