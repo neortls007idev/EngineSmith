@@ -1,0 +1,14 @@
+title: EngineSmith Documentation
+theme: jekyll-theme-cayman
+description: Forge, orchestrate, and ship multi-platform C++ builds.
+show_downloads: true
+
+# Navigation links
+header_pages:
+  - index.md
+  - BuildTool_Architecture.md
+  - Reflection_Architecture.md
+  - Reflection_Usage.md
+
+# Doxygen typically uses underscores (e.g. _file.html), so we must tell Jekyll not to ignore them
+include: ['_search', '_menu']
