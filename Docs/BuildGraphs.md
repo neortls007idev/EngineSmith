@@ -1,3 +1,0 @@
-# Build Graphs
-
-A **build graph** is a DAG of tasks...

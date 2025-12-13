@@ -1,3 +1,4 @@
 PROJECT_NAME = "EngineSmith"
+OUTPUT_DIRECTORY       = doxygen_out
 PROJECT_BRIEF = "Forge, orchestrate, and ship multi-platform C++ builds."
 ...

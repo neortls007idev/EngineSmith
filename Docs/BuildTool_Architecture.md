@@ -1,7 +1,7 @@
 # SmithBuildTool (SBT) & SmithHeaderTool (SHT) Architecture
 
 ## Executive Summary
-EngineSmith employs a custom build toolchain ("SmithBuildTool") and reflection system ("SmithHeaderTool"). 
+EngineSmith employs a custom build toolchain ("SmithBuildTool") and reflection system ("SmithHeaderTool"). These tools are **Engine Agnostic** and designed to be integrated into any C++ project (Unity, Unreal, Wicked Engine, custom, etc.).
 
 The system leverages **Python** for its frontend API (ease of extension) and **CMake** as the robust backend for solution generation and builds.
 
@@ -40,9 +40,9 @@ SBT handles platform nuances via CMake toolchains.
 
 ### Quality Assurance (CI/CD)
 The build system integrates natively with CI steps:
-1.  **Linting**: `sbt.py lint` runs `.clang-format` and `pylint`.
-2.  **Static Analysis**: `sbt.py analyze` runs `clang-tidy`.
-3.  **Unit Tests**: Automations tests run via a headless engine mode.
+1.  **Linting**: Workflow runs `pylint` on tools and ensures C++ formatting.
+2.  **Static Analysis**: (Planned) `clang-tidy` integration.
+3.  **Unit Tests**: Automations tests run via `TestMain` or `UnitTests` executables.
 
 ---
 
@@ -51,6 +51,7 @@ The build system integrates natively with CI steps:
 To allow other engines/games to use EngineSmith:
 *   **Nuget/Vcpkg Support**: EngineSmith builds can be packaged as artifacts.
 *   **Installed Build**: SBT can generate a "Precompiled" SDK version of the engine, separating the engine source from game source for faster iteration.
+*   **Integration Wizard (Future)**: A UI tool to automatically configure EngineSmith for existing Git repositories (e.g. Wicked Engine, Lux).
 
 ---
 

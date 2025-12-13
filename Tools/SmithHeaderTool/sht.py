@@ -20,6 +20,7 @@ def main():
     parser.add_argument("--file", help="File to parse")
     parser.add_argument("--module", help="Module to process")
     parser.add_argument("-I", "--include", action="append", default=[], help="Include paths")
+    parser.add_argument("--force", action="store_true", help="Force regeneration even if up to date")
     
     args = parser.parse_args()
     
@@ -43,6 +44,16 @@ def main():
             print("Error: --file is required for generate command")
             return
             
+        out_path = args.file.replace(".h", ".gen.cpp")
+
+        # Incremental check
+        if not args.force and os.path.exists(out_path):
+            src_mtime = os.path.getmtime(args.file)
+            dst_mtime = os.path.getmtime(out_path)
+            if dst_mtime > src_mtime:
+                print(f"Skipping {args.file} (up to date)")
+                return
+
         print(f"I am processing {args.file}...")
         try:
             from SmithHeaderTool.Parser import CppParser
@@ -62,7 +73,6 @@ def main():
             
             # Output to stdout or file?
             # For now, let's print or save to side-by-side .gen.cpp
-            out_path = args.file.replace(".h", ".gen.cpp")
             with open(out_path, 'w') as f:
                 f.write(code)
             print(f"Generated {out_path}")

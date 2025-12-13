@@ -111,9 +111,18 @@ endmacro()
             if private_incs:
                 out += f"target_include_directories({module_name} PRIVATE\n    " + "\n    ".join([f'"{p}"' for p in private_incs]) + "\n)\n"
 
-            # Dependencies
-            if rules.public_dependencies:
-                out += f"target_link_libraries({module_name} PUBLIC " + " ".join(rules.public_dependencies) + ")\n"
+            # System Library Paths
+            if rules.public_system_library_paths:
+                # Sanitized paths
+                lib_paths = [p.replace("\\", "/") for p in rules.public_system_library_paths]
+                # Note: target_link_directories is available in CMake 3.13+
+                out += f"target_link_directories({module_name} PUBLIC\n    " + "\n    ".join([f'"{p}"' for p in lib_paths]) + "\n)\n"
+
+            # Dependencies (Internal + System)
+            all_public_deps = rules.public_dependencies + rules.public_system_libraries
+            
+            if all_public_deps:
+                out += f"target_link_libraries({module_name} PUBLIC " + " ".join(all_public_deps) + ")\n"
             if rules.private_dependencies:
                 out += f"target_link_libraries({module_name} PRIVATE " + " ".join(rules.private_dependencies) + ")\n"
                 

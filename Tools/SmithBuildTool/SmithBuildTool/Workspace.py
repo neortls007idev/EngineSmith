@@ -20,17 +20,26 @@ class Workspace:
         """Scans the source directory for .build.py and .target.py files."""
         print(f"Scanning workspace at {self.root_path}...")
         
+        # Load ignore list from .sbtignore if it exists
+        ignored_dirs = {".git", "Intermediate", "Binaries", "Build"}
+        sbtignore_path = os.path.join(self.root_path, ".sbtignore")
+        if os.path.exists(sbtignore_path):
+            with open(sbtignore_path, 'r') as f:
+                for line in f:
+                    line = line.strip()
+                    if line and not line.startswith("#"):
+                        ignored_dirs.add(line)
+
         tools_path = os.path.join(self.root_path, "Tools")
         
         for root, dirs, files in os.walk(self.root_path):
-            # Skip build/intermediate dirs
-            if ".git" in dirs: dirs.remove(".git")
-            if "Intermediate" in dirs: dirs.remove("Intermediate")
-            if "Binaries" in dirs: dirs.remove("Binaries")
-            if "Build" in dirs: dirs.remove("Build")
+            # Prune ignored directories
+            # We must iterate backwards to safely remove from 'dirs'
+            for i in range(len(dirs) - 1, -1, -1):
+                if dirs[i] in ignored_dirs:
+                    dirs.pop(i)
             
-            # Skip Tools directory to avoid parsing the tool itself as a module
-            # (unless we decide tools can update themselves later)
+            # Skip Tools directory (hardcoded safety for now, could move to sbtignore)
             if root.startswith(tools_path):
                 continue
                 

@@ -1,0 +1,6 @@
+# EngineSmith Ignore File
+# Directories to exclude from the build scan
+Temp
+Cache
+.vs
+.idea

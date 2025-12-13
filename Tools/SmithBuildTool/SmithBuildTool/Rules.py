@@ -26,6 +26,10 @@ class ModuleRules:
         self.public_definitions: List[str] = []
         self.private_definitions: List[str] = []
 
+        # External System Libraries
+        self.public_system_libraries: List[str] = []   # e.g., "user32.lib", "vulkan"
+        self.public_system_library_paths: List[str] = [] # e.g., "C:/VulkanSDK/Lib"
+
 class TargetType(Enum):
     Game = 0
     Editor = 1

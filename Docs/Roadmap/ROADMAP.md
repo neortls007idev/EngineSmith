@@ -1,3 +1,0 @@
-# EngineSmith Roadmap
-
-Principles: correctness first...

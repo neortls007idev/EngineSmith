@@ -56,12 +56,13 @@ Modules are defined by `.build.py` files. To create a new module (e.g. `MyGamepl
 
 ## 📄 Documentation
 
-Detailed architecture documentation can be found in the `Docs/` directory:
+*   **[Detailed Documentation Site](https://neortls007idev.github.io/EngineSmith/)** (Architecture, Guides, API)
 *   [Build System Architecture](Docs/BuildTool_Architecture.md)
 *   [Reflection System Architecture](Docs/Reflection_Architecture.md)
+*   [Reflection System Usage](Docs/Reflection_Usage.md)
 
 ## 🤝 Contributing
 
 We welcome contributions! Please ensure you:
-1.  Run the linter (TBD) before committing.
+1.  Run the linter (`pylint Tools/SmithBuildTool/sbt.py`) before committing.
 2.  Add unit tests for new functionality.
