@@ -39,3 +39,19 @@
 
 # debug information files
 *.dwo
+
+# EngineSmith Specific
+Build/
+Intermediate/
+Binaries/
+Dist/
+.vs/
+*.sln
+*.vcxproj
+*.vcxproj.filters
+*.xcodeproj/
+__pycache__/
+*.user
+*.cmake
+CMakeCache.txt
+CMakeFiles/

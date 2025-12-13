@@ -1,0 +1,3 @@
+# Agent Instruction Set
+
+You are an AI agent assisting with EngineSmith...

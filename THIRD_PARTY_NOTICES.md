@@ -1,0 +1,3 @@
+# Third-Party Notices
+
+EngineSmith uses third-party libraries...

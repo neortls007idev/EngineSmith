@@ -1,0 +1,3 @@
+# Coding Standards (EngineSmith)
+
+Baseline: C++14. Aligns with Aegis’ standards...

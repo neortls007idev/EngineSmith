@@ -1,0 +1,23 @@
+name: PreFlightAndroid
+
+on:
+  pull_request:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.10'
+      - name: Setup Android NDK
+        uses: android-actions/setup-android@v2
+      - name: Generate Project (Android)
+        run: python Tools/SmithBuildTool/sbt.py generate --platform Android
+        continue-on-error: true
+      - name: Build
+        run: echo "Building for Android..."

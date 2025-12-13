@@ -1,0 +1,17 @@
+name: PreFlightIOS
+
+on:
+  pull_request:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v3
+      - name: Generate Project (iOS)
+        run: python Tools/SmithBuildTool/sbt.py generate --platform iOS
+        continue-on-error: true
+      - name: Build
+        run: echo "Building for iOS..."

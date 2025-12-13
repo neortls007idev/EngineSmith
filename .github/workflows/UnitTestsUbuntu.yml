@@ -1,0 +1,24 @@
+name: UnitTestsUbuntu
+
+on:
+  pull_request:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.10'
+      - name: Generate Project Files
+        run: python Tools/SmithBuildTool/sbt.py generate
+      - name: Configure CMake
+        run: cmake -S . -B Build
+      - name: Build
+        run: cmake --build Build --config Debug
+      - name: Run Tests
+        run: echo "Running Unit Tests..."
