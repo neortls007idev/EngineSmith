@@ -73,8 +73,8 @@ $(function() {
   <div class="headertitle"><div class="title">EngineSmith</div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><p><a class="anchor" id="autotoc_md17"></a> EngineSmith is a modern, cross-platform game engine foundation designed for high-performance applications. It features a custom build toolchain (<code>SmithBuildTool</code>) and a robust reflection system (<code>SmithHeaderTool</code>), enabling a workflow similar to Unreal Engine but with a lightweight Python/CMake core.</p>
-<h1><a class="anchor" id="autotoc_md18"></a>
+<div class="textblock"><p><a class="anchor" id="autotoc_md20"></a> EngineSmith is a modern, cross-platform game engine foundation designed for high-performance applications. It features a custom build toolchain (<code>SmithBuildTool</code>) and a robust reflection system (<code>SmithHeaderTool</code>), enabling a workflow similar to Unreal Engine but with a lightweight Python/CMake core.</p>
+<h1><a class="anchor" id="autotoc_md21"></a>
 🚀 Features</h1>
 <ul>
 <li><b>SmithBuildTool (SBT)</b>: A Python-based build manager that generates native project files (Visual Studio, Xcode, Makefiles, etc.) via CMake.</li>
@@ -82,27 +82,27 @@ $(function() {
 <li><b>Modular Design</b>: Everything is a module. Explicit dependency graphs ensure clean architecture.</li>
 <li><b>Modern C++</b>: Built on C++20.</li>
 </ul>
-<h1><a class="anchor" id="autotoc_md19"></a>
+<h1><a class="anchor" id="autotoc_md22"></a>
 🛠️ Prerequisites</h1>
 <ul>
 <li><b>Python 3.10+</b> (Required for build tools)</li>
 <li><b>CMake 3.20+</b></li>
 <li><b>Compiler</b>: MSVC (Windows), Clang, or GCC (Linux/Mac) with C++20 support.</li>
 </ul>
-<h1><a class="anchor" id="autotoc_md20"></a>
+<h1><a class="anchor" id="autotoc_md23"></a>
 📦 Getting Started</h1>
-<h2><a class="anchor" id="autotoc_md21"></a>
+<h2><a class="anchor" id="autotoc_md24"></a>
 1. Generate Project Files</h2>
 <p>EngineSmith uses <code>SmithBuildTool</code> to generate solution files. Run the following command in the root directory:</p>
 <div class="fragment"><div class="line"># Windows / Linux / macOS</div>
 <div class="line">python Tools/SmithBuildTool/sbt.py generate</div>
 </div><!-- fragment --><p>This will produce a <code>CMakeLists.txt</code> and generated modular configuration.</p>
-<h2><a class="anchor" id="autotoc_md22"></a>
+<h2><a class="anchor" id="autotoc_md25"></a>
 2. Build the Project</h2>
 <p>You can build using the generated solution file (e.g., <code>EngineSmith.sln</code> on Windows) or use CMake directly:</p>
 <div class="fragment"><div class="line">cmake -S . -B Build</div>
 <div class="line">cmake --build Build --config Debug</div>
-</div><!-- fragment --><h1><a class="anchor" id="autotoc_md23"></a>
+</div><!-- fragment --><h1><a class="anchor" id="autotoc_md26"></a>
 🏗️ Creating a New Module</h1>
 <p>Modules are defined by <code>.build.py</code> files. To create a new module (e.g. <code>MyGameplay</code>):</p>
 <ol type="1">
@@ -112,7 +112,7 @@ $(function() {
 <li><code> Add your C++ source in</code>Source/MyGameplay/Private<code>and headers in</code>Source/MyGameplay/Public<code>.</code></li>
 <li><code> Run</code>python Tools/SmithBuildTool/sbt.py generate` to update the project files.</li>
 </ol>
-<h1><a class="anchor" id="autotoc_md24"></a>
+<h1><a class="anchor" id="autotoc_md27"></a>
 📄 Documentation</h1>
 <ul>
 <li><b><a href="https://neortls007idev.github.io/EngineSmith/">Detailed Documentation Site</a></b> (Architecture, Guides, API)</li>
@@ -120,7 +120,7 @@ $(function() {
 <li>Reflection System Architecture</li>
 <li>Reflection System Usage</li>
 </ul>
-<h1><a class="anchor" id="autotoc_md25"></a>
+<h1><a class="anchor" id="autotoc_md28"></a>
 🤝 Contributing</h1>
 <p>We welcome contributions! Please ensure you:</p><ol type="1">
 <li>Run the linter (<code>pylint Tools/SmithBuildTool/sbt.py</code>) before committing.</li>

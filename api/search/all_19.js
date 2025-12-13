@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['📦_20getting_20started_0',['📦 Getting Started',['../md_README.html#autotoc_md20',1,'']]]
+  ['📝_20coding_20standards_0',['📝 Coding Standards',['../md_AGENTS.html#autotoc_md8',1,'']]]
 ];

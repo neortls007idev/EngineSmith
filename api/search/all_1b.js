@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['🚀_20features_0',['🚀 Features',['../md_README.html#autotoc_md18',1,'']]]
+  ['🔮_20reflection_20system_20sht_0',['🔮 Reflection System (SHT)',['../md_AGENTS.html#autotoc_md2',1,'']]]
 ];

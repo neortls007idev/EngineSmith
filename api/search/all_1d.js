@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['🤝_20contributing_0',['🤝 Contributing',['../md_README.html#autotoc_md25',1,'']]]
+  ['🛠️_20prerequisites_0',['🛠️ Prerequisites',['../md_README.html#autotoc_md22',1,'']]]
 ];

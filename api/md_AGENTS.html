@@ -89,12 +89,22 @@ $(function() {
 </ol>
 <h1><a class="anchor" id="autotoc_md3"></a>
 ✅ Quality Checks</h1>
-<p>Before submitting changes, ensure you pass these checks:</p><ol type="1">
+<h1><a class="anchor" id="autotoc_md4"></a>
+✅ Quality Checks</h1>
+<p>Before submitting changes or requesting a commit message, <b>YOU MUST</b> run the local checks script to ensure everything passes.</p>
+<h2><a class="anchor" id="autotoc_md5"></a>
+🚀 Automated Check</h2>
+<p>Run the following script to execute linting, build, and tests automatically:</p><ul>
+<li><b>Windows PowerShell</b>: <code>.\RunLocalChecks.ps1</code></li>
+</ul>
+<h2><a class="anchor" id="autotoc_md6"></a>
+📋 Manual Checks</h2>
+<ol type="1">
 <li><b>Linting</b>: <code>pylint Tools/SmithBuildTool/sbt.py</code></li>
-<li><b>Unit Tests</b>: <code>Build/UnitTests.exe</code> (after building)</li>
+<li><b>Unit Tests</b>: <code>UnitTests.exe</code> (or <code>Build/Debug/UnitTests.exe</code>)</li>
 <li><b>Compilation</b>: Code must compile with C++20 on Windows (MSVC) and Linux (Clang/GCC).</li>
 </ol>
-<h1><a class="anchor" id="autotoc_md4"></a>
+<h1><a class="anchor" id="autotoc_md7"></a>
 📂 Key Directories</h1>
 <ul>
 <li><code>Source/</code>: C++ Source code.</li>
@@ -102,7 +112,7 @@ $(function() {
 <li><code>Docs/</code>: Architecture documentation.</li>
 <li><code>Build/</code>: Artifacts (ignored by git).</li>
 </ul>
-<h1><a class="anchor" id="autotoc_md5"></a>
+<h1><a class="anchor" id="autotoc_md8"></a>
 📝 Coding Standards</h1>
 <ul>
 <li>Use <b>C++20</b>.</li>

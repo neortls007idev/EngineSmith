@@ -73,11 +73,11 @@ $(function() {
   <div class="headertitle"><div class="title">Implementation Plan - Reflection System</div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><p><a class="anchor" id="autotoc_md9"></a> </p>
-<h1><a class="anchor" id="autotoc_md10"></a>
+<div class="textblock"><p><a class="anchor" id="autotoc_md12"></a> </p>
+<h1><a class="anchor" id="autotoc_md13"></a>
 Goal</h1>
 <p>Implement a robust C++ reflection system using <code>SmithHeaderTool</code> (SHT) to parse <code>ES_CLASS</code>, <code>ES_PROPERTY</code>, and <code>ES_FUNCTION</code> macros and generate registration code.</p>
-<h1><a class="anchor" id="autotoc_md11"></a>
+<h1><a class="anchor" id="autotoc_md14"></a>
 Current State</h1>
 <ul>
 <li><code>sht.py</code>: Entry point, basic command structure.</li>
@@ -85,9 +85,9 @@ Current State</h1>
 <li><code>ReflectionMacros.h</code>: Defines macros (empty or attributes).</li>
 <li><code>Core.h</code>: Test file.</li>
 </ul>
-<h1><a class="anchor" id="autotoc_md12"></a>
+<h1><a class="anchor" id="autotoc_md15"></a>
 Tasks</h1>
-<h2><a class="anchor" id="autotoc_md13"></a>
+<h2><a class="anchor" id="autotoc_md16"></a>
 1. Parser Refinements</h2>
 <ul>
 <li>[x] Add <code>--include</code> argument support to <code>sht.py</code> and pass to Clang.</li>
@@ -95,7 +95,7 @@ Tasks</h1>
 <li>[x] Handle <code>__ES_PARSER__</code> definition in Clang args to ensure consistent parsing.</li>
 <li>[x] Improve error reporting.</li>
 </ul>
-<h2><a class="anchor" id="autotoc_md14"></a>
+<h2><a class="anchor" id="autotoc_md17"></a>
 2. Generator Implementation</h2>
 <ul>
 <li>[x] Create <code>CppGenerator</code> class structure.</li>
@@ -103,7 +103,7 @@ Tasks</h1>
 <li>[x] Generate property reflection data.</li>
 <li>[x] Generate function invocation wrappers (optional/advanced).</li>
 </ul>
-<h2><a class="anchor" id="autotoc_md15"></a>
+<h2><a class="anchor" id="autotoc_md18"></a>
 3. Integration</h2>
 <ul>
 <li>[x] Generate files (e.g. <code>.gen.cpp</code>) and verify compilation.</li>
@@ -111,7 +111,7 @@ Tasks</h1>
 <li>[x] Validate with <code>ReflectionTest</code> executable.</li>
 <li>[x] Verify Property Modification via Reflection.</li>
 </ul>
-<h1><a class="anchor" id="autotoc_md16"></a>
+<h1><a class="anchor" id="autotoc_md19"></a>
 Phase 3 - Tool Maturity &amp; Engine Agnosticism</h1>
 <ul>
 <li>[x] <b>External Library Support</b>: Add support for <code>public_system_libraries</code> and library search paths in <code>ModuleRules</code>.</li>
